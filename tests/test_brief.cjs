@@ -17,4 +17,7 @@ for (const website of ['javascript:alert(1)', 'data:text/html,test', 'https://us
 for (const notes of ['too short', 'x'.repeat(1001)]) {
   assert.throws(() => context.WebStudio.buildBrief({notes}), /12 to 1000/);
 }
+const link = context.WebStudio.mailtoLink(result, 'Website correction');
+assert.ok(link.startsWith('mailto:capricodeworks@gmail.com?subject=Project%20brief%3A%20Website%20correction&body='));
+assert.ok(link.includes(encodeURIComponent('Fix the estimate button route.')));
 console.log('PASS: actual brief generation; no submission implied');

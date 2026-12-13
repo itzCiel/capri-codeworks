@@ -45,6 +45,10 @@ globalThis.WebStudio = Object.freeze({
       '', 'To confirm together: scope, platform, owner authority, access, backup, price and timing.',
       '', 'Created locally in the private Capri CodeWorks preview. Nothing has been sent.',
       'Not a quote, booking, acceptance or agreement.'].join('\n');
+  },
+  mailtoLink(brief, projectType) {
+    const subject = 'Project brief: ' + String(projectType || 'Help defining the scope').trim();
+    return 'mailto:capricodeworks@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(String(brief));
   }
 });
 if (typeof document !== 'undefined') {
@@ -158,6 +162,13 @@ if (typeof document !== 'undefined') {
   });
 }
 if (typeof document !== 'undefined') {
+  document.getElementById('email-brief').addEventListener('click', () => {
+    const content = document.getElementById('brief-output').value;
+    if (!content) return;
+    const status = document.getElementById('brief-status');
+    status.textContent = 'Opening your email app. Nothing is sent until you press send there. If nothing opens, copy the brief and email capricodeworks@gmail.com.';
+    window.location.href = WebStudio.mailtoLink(content, document.getElementById('project-type').value);
+  });
   document.getElementById('copy-brief').addEventListener('click', async () => {
     const output = document.getElementById('brief-output');
     const status = document.getElementById('brief-status');
